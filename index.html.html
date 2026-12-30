@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queren 18 anos</title>
+<style>
+:root{--olive:#596044;--deep:#343b2a;--cream:#f7f4e9;--gold:#b79b5b;--ink:#303326}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+.hero{background:linear-gradient(145deg,#39412e,#69704f);color:#fff9e9;border:1px solid var(--gold);border-radius:22px;padding:42px 24px;text-align:center;box-shadow:0 12px 32px #29301d22}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#e3d3a7}
+h1{font-size:clamp(42px,10vw,68px);font-weight:normal;margin:16px 0 4px}
+.age{font-size:23px;letter-spacing:5px;color:#e7d8ad}
+.rule{height:1px;background:#c8b47b;width:80px;margin:22px auto}
+.hero p{font-size:18px;line-height:1.55;margin:8px 0}
+.details{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pill{border:1px solid #d7c48e;border-radius:30px;padding:10px 16px;font:14px Arial,sans-serif}
+section{background:#fffdf6;border:1px solid #e4ddc9;border-radius:18px;padding:24px;margin-top:20px}
+h2{text-align:center;color:var(--olive);font-size:26px;font-weight:normal;margin:0 0 10px}
+.intro{text-align:center;font:14px/1.6 Arial,sans-serif;color:#686b5a;margin:0 auto 20px;max-width:520px}
+label{display:block;font:13px Arial,sans-serif;color:#555b43;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1px solid #c9cbb9;border-radius:10px;font:16px Arial,sans-serif;background:white}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.gift{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e2dfd2;border-radius:12px;padding:13px;background:#fff}
+.gift-name{font:14px/1.35 Arial,sans-serif}
+button{border:0;border-radius:9px;background:var(--olive);color:white;padding:10px 12px;font:12px Arial,sans-serif;white-space:nowrap;cursor:pointer}
+button:disabled{background:#e9e5d7;color:#6b6b5d;cursor:default}
+.rsvp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rsvp button{padding:14px 8px;font-size:13px;white-space:normal}
+.rsvp button.no{background:#e8e4d8;color:#414333}
+.note{font:12px/1.5 Arial,sans-serif;color:#777966;text-align:center;margin-top:16px}
+.status{font:13px Arial,sans-serif;color:var(--olive);text-align:center;min-height:18px;margin-top:12px}
+footer{text-align:center;color:#777966;font:12px Arial,sans-serif;margin:22px 0}
+@media(max-width:420px){section{padding:18px}.gift{align-items:flex-start}.rsvp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Uma data especial</div>
+    <h1>Queren</h1>
+    <div class="age">18 ANOS</div>
+    <div class="rule"></div>
+    <p>Quero comemorar esse momento tão especial ao lado de pessoas queridas.</p>
+    <p>Será uma alegria ter você comigo!</p>
+    <div class="details">
+      <div class="pill">06 de março de 2027</div>
+      <div class="pill">Às 19h</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Confirme sua presença</h2>
+    <p class="intro">Informe seu nome e escolha uma das opções abaixo.</p>
+    <label for="guestName">Seu nome</label>
+    <input id="guestName" type="text" placeholder="Digite seu nome">
+    <div class="rsvp">
+      <button onclick="rsvp('Sim, estarei presente! ❤️')">Sim, estarei presente! ❤️</button>
+      <button class="no" onclick="rsvp('Não poderei comparecer.')">Não poderei comparecer</button>
+    </div>
+    <div id="rsvpStatus" class="status" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>🎁 Lista de presentes</h2>
+    <p class="intro">Escolha um item da lista para presentear. Depois de reservado, ele continuará visível como já escolhido.</p>
+    <label for="reserveName">Seu nome para identificar a reserva</label>
+    <input id="reserveName" type="text" placeholder="Digite seu nome">
+    <div class="gifts" id="giftList"></div>
+    <div class="note">Os itens reservados aparecem como “Já escolhido ❤️” neste navegador.</div>
+  </section>
+  <section>
+    <h2>Onde será?</h2>
+    <p class="intro">Rua Cristóvão Ferreira, nº 11, 2º andar.</p>
+  </section>
+  <footer>Será muito especial celebrar com você! 💚</footer>
+</main>
+<script>
+const gifts = [
+"Kit de potes para mantimentos","Kit de copos de vidro","Kit de xícaras","Kit de pratos de vidro",
+"Kit de panos de prato","Pote para temperos de vidro","Jarra de vidro","Varal de chão",
+"Kit de panelas","Travessa de vidro","Peneira","Escorredor de inox","Cuscuzeira",
+"Panela de pressão","Kit de frigideiras","Kit de colheres de pau","Kit de garfos",
+"Kit de colheres","Kit de facas","Escorredor de pratos","Kit de pano de chão",
+"Jogo de cama","Kit de toalhas de banho","Fronhas","Garrafa térmica para café",
+"Boleira","Mantas para sofá"
+];
+const storageKey = "queren18_gift_reservations_v2";
+function getReservations(){try{return JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){return {}}}
+function renderGifts(){
+ const reservations=getReservations();
+ const list=document.getElementById("giftList");
+ list.innerHTML="";
+ gifts.forEach((gift,index)=>{
+   const reserved=!!reservations[index];
+   const card=document.createElement("div");card.className="gift";
+   const name=document.createElement("div");name.className="gift-name";name.textContent=gift;
+   const btn=document.createElement("button");btn.textContent=reserved?"Já escolhido ❤️":"Quero presentear";
+   btn.disabled=reserved;
+   if(!reserved)btn.addEventListener("click",()=>reserveGift(index));
+   card.append(name,btn);list.appendChild(card);
+ });
+}
+function reserveGift(index){
+ const person=document.getElementById("reserveName").value.trim();
+ if(!person){alert("Digite seu nome antes de reservar um presente.");document.getElementById("reserveName").focus();return}
+ const reservations=getReservations();
+ if(reservations[index])return;
+ reservations[index]=person;
+ localStorage.setItem(storageKey,JSON.stringify(reservations));
+ renderGifts();
+ alert("Presente reservado com sucesso! Obrigada, "+person+" ❤️");
+}
+function rsvp(answer){
+ const person=document.getElementById("guestName").value.trim();
+ if(!person){alert("Digite seu nome para confirmar sua presença.");document.getElementById("guestName").focus();return}
+ document.getElementById("rsvpStatus").textContent=person+": "+answer;
+}
+renderGifts();
+</script>
+</body>
+</html>
